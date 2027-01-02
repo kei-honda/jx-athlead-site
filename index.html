@@ -130,6 +130,24 @@
         font-size:clamp(54px,9.5vw,138px);margin:0;text-transform:uppercase;color:var(--ivory);
         text-shadow:0 6px 44px rgba(0,0,0,.65);
       }
+      /* Opening: the venue lights come up once. A warm beam crosses the dark photo and the
+         headline catches it, then everything is back to its plain styles. */
+      .hero-light{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;}
+      .hero-light::before{content:"";position:absolute;inset:0;background:#070605;opacity:0;animation:lightsUp 2.2s ease-out .15s backwards;}
+      .hero-light::after{
+        content:"";position:absolute;top:-30%;left:0;width:70%;height:160%;opacity:0;
+        background:radial-gradient(closest-side,rgba(255,222,160,.34),rgba(222,192,132,.12) 55%,transparent);
+        animation:beam 2.4s cubic-bezier(.4,0,.3,1) .25s both;
+      }
+      .hero-title .lit{display:inline-block;background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:litUp 2s cubic-bezier(.4,0,.3,1) .35s backwards;}
+      .hero-title br + .lit{animation-delay:.6s;}
+      @keyframes lightsUp{from{opacity:.86;}to{opacity:0;}}
+      @keyframes beam{0%{opacity:0;transform:translateX(-70%);}30%{opacity:1;}100%{opacity:0;transform:translateX(150%);}}
+      @keyframes litUp{
+        from,to{color:transparent;text-shadow:none;background-image:linear-gradient(100deg,var(--ivory) 0 42%,#ffe2a6 48%,#fff8e6 50%,#ffe2a6 52%,#5d5140 59% 100%);}
+        from{background-position:100% 0;}
+        to{background-position:0 0;}
+      }
       .hero-title .thin{display:block;font-family:var(--font-disp);font-weight:300;font-size:.14em;letter-spacing:.62em;margin-top:1.2em;color:var(--gold-bright);}
       .hero-rule{margin:clamp(24px,4vh,38px) 0 0;max-width:460px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);transform-origin:left center;animation:ruleGrow 1.6s var(--ease) .85s both;}
       @keyframes ruleGrow{from{transform:scaleX(0);opacity:0;}to{transform:scaleX(1);opacity:1;}}
@@ -454,7 +472,7 @@
         .biz-panel.active{animation:none;}
         .h-anim{opacity:1;transform:none;animation:none;}
         .hero-bg img{animation:none;}
-        .hero-rule{animation:none;}
+        .hero-rule,.hero-title .lit,.hero-light::before,.hero-light::after{animation:none;}
         .biz-panel.active .biz-media img{animation:none;}
       }
     </style>
@@ -484,9 +502,10 @@
           <img class="slide-baseball" data-src="img/hero-baseball.jpg" alt="" aria-hidden="true" />
           <img class="slide-basket" data-src="img/hero-basket.jpg" alt="" aria-hidden="true" />
         </div>
+        <div class="hero-light" aria-hidden="true"></div>
         <div class="hero-inner">
           <p class="hero-eyebrow h-anim" style="--d:.05s">JX Athlead LLC — Est. 2026</p>
-          <h1 class="hero-title h-anim" style="--d:.25s">Lead the<br />Future<span class="thin">Athlete × Lead</span></h1>
+          <h1 class="hero-title"><span class="lit">Lead the</span><br /><span class="lit">Future</span><span class="thin h-anim" style="--d:.9s">Athlete × Lead</span></h1>
           <div class="hero-rule" aria-hidden="true"></div>
           <p class="hero-tagline h-anim" style="--d:.6s">挑戦する人を、<wbr />リードする。<br />スポーツの力を、<wbr /><em>未来の力</em>に。</p>
           <div class="hero-sub h-anim" style="--d:.85s">
